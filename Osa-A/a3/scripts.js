@@ -62,7 +62,7 @@ function MuotoileLista(taulukko) {
         tulos += taulukko[i];
     }
 
-    tulos += 'ja' + taulukko[taulukko.length - 1]
+    tulos += ' ja ' + taulukko[taulukko.length - 1]
     return tulos;
 }
 
