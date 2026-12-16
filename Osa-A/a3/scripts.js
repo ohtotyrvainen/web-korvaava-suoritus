@@ -1,14 +1,16 @@
 
 
 function onPalindromi(teksti) {
+    const sallitut = /[a-zåäö0-9]/;
+    teksti = teksti.toLowerCase();
     let vasen = 0;
     let oikea = teksti.length -1;
 
 
     while (vasen < oikea) {
-        if (".,!?".includes(teksti[vasen])) {
+        if (!sallitut.test(teksti[vasen])) {
             vasen++;
-        } else if (".,!?".includes(teksti[oikea])) {
+        } else if (!sallitut.test(teksti[oikea])) {
             oikea--;
         } else if (teksti[vasen] !== teksti[oikea]) {
             return false;
@@ -20,8 +22,7 @@ function onPalindromi(teksti) {
     return true;
 }
 
-document.querySelector("#tulos").innerHTML =
-onPalindromi(prompt("Kirjoita teksti: "))
+
 
 
 function LaskeKirjaimet(teksti ){
@@ -42,7 +43,6 @@ for(const kirjain in tulos) {
     teksti += kirjain + ": " + tulos[kirjain] + ",";
 }
 
-document.querySelector("#tulos2").innerHTML = teksti;
 
 
 
@@ -65,3 +65,33 @@ function MuotoileLista(taulukko) {
     tulos += 'ja' + taulukko[taulukko.length - 1]
     return tulos;
 }
+
+const syote = prompt("Kirjoita teksti: ");
+const maarat = LaskeKirjaimet(syote);
+
+if (onPalindromi(syote)) {
+    document.querySelector("#tulos").innerHTML = "On palindromi";
+} else {
+    document.querySelector("#tulos").innerHTML = "Ei ole palindromi";
+}
+
+let lista = "<ul>";
+let suurin = 0;
+let yleisimmat = [];
+
+for (const kirjain in maarat) {
+    lista += "<li>" + kirjain + ": " + maarat[kirjain] + "</li>";
+
+    if (maarat[kirjain] > suurin) {
+        suurin = maarat[kirjain];
+        yleisimmat = [kirjain];
+    } else if (maarat[kirjain] === suurin) {
+        yleisimmat.push(kirjain);
+    }
+}
+
+lista += "</ul>";
+
+document.querySelector("#tulos2").innerHTML = lista;
+document.querySelector("#tulos3").innerHTML =
+    "Yleisimmät kirjaimet: "  +  MuotoileLista(yleisimmat) + ".";
