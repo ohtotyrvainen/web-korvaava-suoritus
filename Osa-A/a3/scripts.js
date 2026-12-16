@@ -44,5 +44,24 @@ for(const kirjain in tulos) {
 
 document.querySelector("#tulos2").innerHTML = teksti;
 
-// document.querySelector("#tulos2").innerHTML =
-// LaskeKirjaimet(prompt("Kirjoita sana josta kirjaimet lasketaan"));
+
+
+function MuotoileLista(taulukko) {
+    if (taulukko.length === 0){
+        return '';
+    }
+    if (taulukko.length === 1) {
+        return taulukko[0];
+    }
+
+    let tulos = '';
+    for (let i = 0; i < taulukko.length - 1; i++) {
+        if (i > 0) {
+            tulos += ', ';
+        }
+        tulos += taulukko[i];
+    }
+
+    tulos += 'ja' + taulukko[taulukko.length - 1]
+    return tulos;
+}
