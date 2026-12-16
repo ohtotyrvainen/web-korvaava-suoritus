@@ -22,3 +22,12 @@ function onPalindromi(teksti) {
 
 document.querySelector("#tulos").innerHTML =
 onPalindromi(prompt("Kirjoita teksti: "))
+
+
+function LaskeKirjaimet(teksti){
+    let laske = 0;
+    const kirjaimet = str.split('');
+    for (let i = 0; i < kirjaimet.length; i++) {
+        
+    }
+}
