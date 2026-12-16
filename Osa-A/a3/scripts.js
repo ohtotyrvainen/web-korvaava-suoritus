@@ -24,10 +24,25 @@ document.querySelector("#tulos").innerHTML =
 onPalindromi(prompt("Kirjoita teksti: "))
 
 
-function LaskeKirjaimet(teksti){
-    let laske = 0;
-    const kirjaimet = str.split('');
+function LaskeKirjaimet(teksti ){
+    let laske = {};
+    const kirjaimet = teksti.toLowerCase().split('');
     for (let i = 0; i < kirjaimet.length; i++) {
-        
+        if(/[a-zåäö]/i.test(kirjaimet[i])) {
+            laske[kirjaimet[i]] = (laske[kirjaimet[i]] || 0) + 1;
+        }
     }
+    return laske;
 }
+
+const tulos =  LaskeKirjaimet(prompt("Kirjoita sana josta kirjaimet lasketaan: "));
+
+let teksti = "";
+for(const kirjain in tulos) {
+    teksti += kirjain + ": " + tulos[kirjain] + ",";
+}
+
+document.querySelector("#tulos2").innerHTML = teksti;
+
+// document.querySelector("#tulos2").innerHTML =
+// LaskeKirjaimet(prompt("Kirjoita sana josta kirjaimet lasketaan"));
