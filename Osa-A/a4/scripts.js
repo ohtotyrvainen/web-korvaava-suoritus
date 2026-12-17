@@ -18,4 +18,39 @@ function myohastuneet(lainat, lainaAika){
     return tulos;
 }
 
-console.log(myohastuneet(lainat, 28))
+
+function myohastumismaksu(laina, lainaAika) {
+    const myohassa = laina.paivia - lainaAika;
+    if (myohassa <= 0) {
+        return 0;
+    }
+    const maksu = myohassa * 0.20;
+    if (maksu > 4) {
+        return 4;
+    }
+    return maksu;
+}
+
+function maksutLainaajittain(lainat, lainaAika){
+    const tulos = {};
+    for (let i = 0; i < lainat.length; i++) {
+        const maksu = myohastumismaksu(lainat[i], lainaAika);
+        if (maksu > 0){
+            const nimi = lainat[i].lainaaja;
+            tulos[nimi] = (tulos[nimi] || 0) + maksu;
+        }
+    }
+    return tulos;
+}
+
+const lainaAika = 28;
+
+const myohassa = myohastuneet(lainat, lainaAika);
+myohassa.sort((a,b ) => b.paivia - a.paivia);
+
+let ol = "<ol>";
+for (let i = 0; i < myohassa.length; i++) {
+    const l = myohassa[i];
+    ol += "<li>" + l.lainaaja + " - " + l.kirja + " - " + l.paivia + " pv - " +
+        myohastumismaksu(l, lainaAika).toFixed(2) +  " €</li>";
+}
