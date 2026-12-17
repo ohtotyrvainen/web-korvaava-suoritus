@@ -13,3 +13,49 @@ header, footer {
 main {
     padding: 1rem;
 }
+
+#kirjat {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+@media (min-width: 600px) {
+    #kirjat {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width:900px) {
+    #kirjat {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+.kirja {
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 1rem;
+    text-align: center;
+}
+
+.kirja img {
+    max-width: 100%;
+    height: auto;
+}
+
+.kirja .tila {
+    font-weight: bold;
+}
+
+.kirja.saatavilla .tila {
+    color: green;
+}
+
+.kirja.lainassa img {
+    opacity: 0.4;
+}
+
+.kirja.lainassa .tila {
+    color: crimson;
+}

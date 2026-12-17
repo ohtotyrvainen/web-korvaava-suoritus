@@ -15,20 +15,21 @@ function naytaKirjat(lista) {
    for (const kirja of lista) {
         const kortti = document.createElement('article');
         kortti.classList.add('kirja');
-        kortti.classList.add(kirja.saatavilla ? 'saatavilla' : 'lainassa');
+        kortti.classList.add(kirja.saatavilla ? 'Saatavilla' : 'lainassa');
 
 
         const kuva = document.createElement('img');
         kuva.src = 'https://placehold.co/200x300?text=' + encodeURIComponent(kirja.nimi);
         kuva.alt = 'Kansikuva: ' + kirja.nimi;
+        kortti.appendChild(kuva);
 
 
-        const otsikko = document.getElement('h3');
+        const otsikko = document.createElement('h3');
         otsikko.textContent = kirja.nimi;
         kortti.appendChild(otsikko);
 
         const kirjailija = document.createElement('p');
-        kirjailija.textContent = 'Kirjailija' + kirja.kirjailija;
+        kirjailija.textContent = 'Kirjailija: ' + kirja.kirjailija;
         kortti.appendChild(kirjailija);
 
         const vuosi = document.createElement('p');
