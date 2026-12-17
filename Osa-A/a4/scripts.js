@@ -54,3 +54,21 @@ for (let i = 0; i < myohassa.length; i++) {
     ol += "<li>" + l.lainaaja + " - " + l.kirja + " - " + l.paivia + " pv - " +
         myohastumismaksu(l, lainaAika).toFixed(2) +  " €</li>";
 }
+
+ol += "</ol>";
+document.querySelector("#myohassa").innerHTML = ol;
+
+const maksut = maksutLainaajittain(lainat, lainaAika);
+const nimet = Object.keys(maksut);
+nimet.sort((a, b) => maksut[b] - maksut[a]);
+
+
+let ul = "<ul>";
+for (let i = 0; i < nimet.length; i++) {
+    ul += "<li>" + nimet[i] + ": " + maksut[nimet[i]].toFixed(2) + "€</li>";
+}
+
+ul += "</ul>";
+document.querySelector("#maksut").innerHTML = ul;
+
+console.log(lainat);
