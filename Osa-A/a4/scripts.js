@@ -72,3 +72,5 @@ ul += "</ul>";
 document.querySelector("#maksut").innerHTML = ul;
 
 console.log(lainat);
+
+// Sort metodi järjestää taulukon paikalleen se ei luo uutta taulukkoa vaan järjestää jo olemassa olevan.
