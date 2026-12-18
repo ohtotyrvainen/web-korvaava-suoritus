@@ -15,7 +15,7 @@ function naytaKirjat(lista) {
    for (const kirja of lista) {
         const kortti = document.createElement('article');
         kortti.classList.add('kirja');
-        kortti.classList.add(kirja.saatavilla ? 'Saatavilla' : 'lainassa');
+        kortti.classList.add(kirja.saatavilla ? 'saatavilla' : 'lainassa');
 
 
         const kuva = document.createElement('img');
@@ -38,7 +38,7 @@ function naytaKirjat(lista) {
 
         const tila = document.createElement('p');
         tila.classList.add('tila')
-        tila.textContent = kirja.saatavilla ? 'saatavilla' : 'Lainassa';
+        tila.textContent = kirja.saatavilla ? 'Saatavilla' : 'Lainassa';
         kortti.appendChild(tila);
 
         osio.appendChild(kortti);

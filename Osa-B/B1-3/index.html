@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -13,6 +13,29 @@
     </header>
 
     <main>
+        <section id="ohjaimet">
+            <div class="ohjain">
+                <label for="Haku"></label>
+                <input type="search" id="haku" placeholder="Nimi tai kirjailia">
+            </div>
+
+            <div class="ohjain">
+                <label for="järjestys">Järjestys</label>
+                <select id="järjestys">
+                    <option value="nimi">Nimi A-Ö</option>
+                    <option value="uusin">Uusin ensin</option>
+                    <option value="vanhin">Vanhin ensin</option>
+                </select>
+            </div>
+
+            <div class="ohjain">
+                <input type="checkbox" id="vainSaatavilla">
+                <label for="vainSaatavilla">Näytä vain saatavilla olevat</label>
+            </div>
+        </section>
+
+    <p id="laskuri"></p>
+
         <section id="kirjat"></section>
     </main>
 
