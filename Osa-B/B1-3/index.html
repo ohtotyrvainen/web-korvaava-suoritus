@@ -8,9 +8,30 @@
     <script src="script.js" defer></script>
 </head>
 <body>
+
     <header>
         <h1>Kirjasto</h1>
     </header>
+
+    <form id="lainaus" novalidate>
+        <div class="kentta">
+            <label for="kirjaValinta">Kirja</label>
+            <input id="kirjaValinta">
+        </div>
+
+        <div class="kentta">
+            <label for="lainaaja">Lainaajan nimi</label>
+            <input id="lainaaja">
+        </div>
+
+        <div class="kentta">
+            <label for="palautus">Palautuspäivä</label>
+            <input type="date" id="palautus">
+        </div>
+
+        <button type="submit" id="lainaaNappi">Lainaa</button>
+    </form>
+
 
     <main>
         <section id="ohjaimet">
@@ -20,8 +41,8 @@
             </div>
 
             <div class="ohjain">
-                <label for="järjestys">Järjestys</label>
-                <select id="järjestys">
+                <label for="jarjestys">Järjestys</label>
+                <select id="jarjestys">
                     <option value="nimi">Nimi A-Ö</option>
                     <option value="uusin">Uusin ensin</option>
                     <option value="vanhin">Vanhin ensin</option>

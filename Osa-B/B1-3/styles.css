@@ -59,3 +59,27 @@ main {
 .kirja.lainassa .tila {
     color: crimson;
 }
+
+#ohjaimet {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.ohjain {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+#laskuri {
+    font-weight: bold;
+}
+
+.ei-tuloksia {
+    grid-column: 1 / -1;
+    text-align: center;
+    font-style: italic;
+}

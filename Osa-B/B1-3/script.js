@@ -12,6 +12,14 @@ function naytaKirjat(lista) {
    const osio = document.getElementById('kirjat');
    osio.innerHTML = "";
 
+   if (lista.length === 0) {
+    const viesti = document.createElement('p');
+    viesti.classList.add('ei-tuloksia');
+    viesti.textContent = 'Ei tuloksia';
+    osio.appendChild(viesti);
+    return;
+   }
+
    for (const kirja of lista) {
         const kortti = document.createElement('article');
         kortti.classList.add('kirja');
@@ -48,4 +56,36 @@ function naytaKirjat(lista) {
 
 }
 
-naytaKirjat(kirjat);
+function paivitaNakyma() {
+    const hakusana = document.getElementById('haku').value.trim().toLowerCase();
+    const jarjestys = document.getElementById('jarjestys').value;
+    const vainSaatavilla = document.getElementById('vainSaatavilla').checked;
+
+
+    let tulos = kirjat.filter(function (kirja) {
+        const osuu =  kirja.nimi.toLowerCase().includes(hakusana) ||
+                        kirja.kirjailija.toLowerCase().includes(hakusana);
+        const saatavuusOk = !vainSaatavilla || kirja.saatavilla;
+        return osuu && saatavuusOk;
+    });
+
+    if (jarjestys === 'nimi') {
+        tulos.sort((a, b) => a.nimi.localeCompare(b.nimi, 'fi'));
+    } else if (jarjestys === 'uusin') {
+        tulos.sort((a, b) => b.vuosi - a.vuosi);
+    } else if (jarjestys === 'vanhin') {
+        tulos.sort((a, b) => a.vuosi - b.vuosi);
+    }
+
+    document.getElementById('laskuri').textContent =
+        'Näytetään ' + tulos.length + ' / ' + kirjat.length + ' kirjaa';
+    
+    naytaKirjat(tulos);
+
+}
+
+document.getElementById('haku').addEventListener('input', paivitaNakyma);
+document.getElementById('jarjestys').addEventListener('change', paivitaNakyma);
+document.getElementById('vainSaatavilla').addEventListener('change', paivitaNakyma);
+
+paivitaNakyma();
