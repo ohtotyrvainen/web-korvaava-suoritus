@@ -8,42 +8,40 @@
     <script src="script.js" defer></script>
 </head>
 <body>
-
     <header>
         <h1>Kirjasto</h1>
     </header>
 
-    <form id="lainaus" novalidate>
-        <div class="kentta">
-            <label for="kirjaValinta">Kirja</label>
-            <input id="kirjaValinta">
-        </div>
-
-        <div class="kentta">
-            <label for="lainaaja">Lainaajan nimi</label>
-            <input id="lainaaja">
-        </div>
-
-        <div class="kentta">
-            <label for="palautus">Palautuspäivä</label>
-            <input type="date" id="palautus">
-        </div>
-
-        <button type="submit" id="lainaaNappi">Lainaa</button>
-    </form>
-
-
     <main>
+        <form id="lainaus" novalidate>
+            <div class="kentta">
+                <label for="kirjaValinta">Kirja</label>
+                <select id="kirjaValinta"></select>
+            </div>
+
+            <div class="kentta">
+                <label for="lainaaja">Lainaajan nimi</label>
+                <input id="lainaaja">
+            </div>
+
+            <div class="kentta">
+                <label for="palautus">Palautuspäivä</label>
+                <input type="date" id="palautus">
+            </div>
+
+            <button type="submit" id="lainaaNappi">Lainaa</button>
+        </form>
+
         <section id="ohjaimet">
             <div class="ohjain">
-                <label for="Haku"></label>
-                <input type="search" id="haku" placeholder="Nimi tai kirjailia">
+                <label for="haku">Haku</label>
+                <input type="search" id="haku" placeholder="Nimi tai kirjailija">
             </div>
 
             <div class="ohjain">
                 <label for="jarjestys">Järjestys</label>
                 <select id="jarjestys">
-                    <option value="nimi">Nimi A-Ö</option>
+                    <option value="nimi">Nimi A–Ö</option>
                     <option value="uusin">Uusin ensin</option>
                     <option value="vanhin">Vanhin ensin</option>
                 </select>
@@ -55,17 +53,18 @@
             </div>
         </section>
 
-    <p id="laskuri"></p>
+        <p id="laskuri"></p>
 
         <section id="kirjat"></section>
     </main>
 
+    <dialog id="ilmoitus">
+        <p id="ilmoitusTeksti"></p>
+        <button type="button" id="suljeNappi">Sulje</button>
+    </dialog>
 
     <footer>
         <p>&copy; 2026 Kirjasto</p>
     </footer>
-
-
-
 </body>
 </html>

@@ -83,3 +83,27 @@ main {
     text-align: center;
     font-style: italic;
 }
+
+#lainaus {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: flex-start;
+    margin-bottom: 1.5rem;
+}
+
+.kentta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.virhe {
+    color: crimson;
+    margin: 0.25rem 0 0;
+    font-size: 0.9rem;
+}
+
+#lainaus button {
+    align-self: flex-end;
+}

@@ -88,4 +88,106 @@ document.getElementById('haku').addEventListener('input', paivitaNakyma);
 document.getElementById('jarjestys').addEventListener('change', paivitaNakyma);
 document.getElementById('vainSaatavilla').addEventListener('change', paivitaNakyma);
 
+
+const lomake = document.getElementById('lainaus');
+const kirjaValinta = document.getElementById('kirjaValinta');
+const lainaajaKentta = document.getElementById('lainaaja');
+const palautusKentta = document.getElementById('palautus');
+const lainaaNappi = document.getElementById('lainaaNappi');
+const dialogi = document.getElementById('ilmoitus')
+
+function paivitaValintalista () {
+    kirjaValinta.replaceChildren();
+    
+    const lainattavat = kirjat.filter(function (kirja) {
+        return kirja.saatavilla;
+    });
+
+
+if (lainattavat.length === 0) {
+    const vaihtoehto = document.createElement('option');
+    vaihtoehto.textContent = 'Ei lainattavia kirjoja';
+    kirjaValinta.appendChild(vaihtoehto);
+    kirjaValinta.disabled = true;
+    lainaaNappi.disabled = true;
+    return;
+}
+
+for (const kirja of lainattavat) {
+    const vaihtoehto = document.createElement('option');
+    vaihtoehto.value = kirja.id;
+    vaihtoehto.textContent = kirja.nimi;
+    kirjaValinta.appendChild(vaihtoehto); 
+}
+kirjaValinta.disabled = false;
+lainaaNappi.disabled = false;
+}
+
+function naytaVirhe(kentta, teksti) {
+    const virhe = document.createElement('p');
+    virhe.classList.add('virhe');
+    virhe.textContent = teksti;
+    kentta.after(virhe);
+}
+
+function paivatTaysin(valittu) {
+    const paiva = new Date(valittu + 'T00:00:00');
+    const tanaan = new Date();
+    tanaan.setHours(0, 0, 0, 0);
+    return Math.round((paiva - tanaan) / (1000 * 60 * 60 * 24));
+}
+
+lomake.addEventListener('submit', function (tapahtuma) {
+    tapahtuma.preventDefault();
+
+    document.querySelectorAll('.virhe').forEach(function (virhe) {
+        virhe.remove();
+    });
+
+    const kirjaId = Number(kirjaValinta.value);
+    const nimi = lainaajaKentta.value.trim();
+    const palautus = palautusKentta.value;
+    let kunnossa = true;
+
+    if (nimi.length < 2) {
+        naytaVirhe(lainaajaKentta, 'Nimen pitää olla vähintään 2 merkkiä.');
+        kunnossa = false;
+    }
+
+    if (palautus === '') {
+        naytaVirhe(palautusKentta, 'Valitse palautuspäivä.');
+        kunnossa = false;
+    } else {
+        const paivia = paivatTaysin(palautus);
+        if (paivia < 1 || paivia > 28) {
+            naytaVirhe(palautusKentta, 'Palautuspäivän pitää olla 1–28 päivän päässä tästä päivästä.');
+            kunnossa = false;
+        }
+    }
+
+    if (!kunnossa) {
+        return;
+    }
+
+    const kirja = kirjat.find(function (k) {
+        return k.id === kirjaId;
+    });
+    kirja.saatavilla = false;
+
+    const paivamaara = new Date(palautus + 'T00:00:00').toLocaleDateString('fi-FI');
+
+    paivitaNakyma();
+    paivitaValintalista();
+    lomake.reset();
+
+    document.getElementById('ilmoitusTeksti').textContent =
+        nimi + ', lainasit kirjan ' + kirja.nimi + '. Palauta se viimeistään ' + paivamaara + '.';
+    dialogi.showModal();
+});
+
+document.getElementById('suljeNappi').addEventListener('click', function () {
+    dialogi.close();
+});
+
+paivitaValintalista();
 paivitaNakyma();
